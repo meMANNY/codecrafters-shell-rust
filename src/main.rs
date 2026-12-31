@@ -14,9 +14,10 @@ fn repl() {
         let str = &command[5..];
 
         match str{
-            "invalid_command" => println!("{}: not found", str),
-            "invalid_grape_command" => println!("{}: not found", str),
-            _ => println!("{} is a shell builtin", str)
+            "echo" => println!("{} is a shell builtin", str),
+            "exit" => println!("{} is a shell builtin", str),
+            "type" => println!("{} is a shell builtin", str),
+            _ => println!("{}: not found",str)
         }
     }
 
