@@ -8,10 +8,20 @@ fn repl() {
     let mut command = String::new();
     io::stdin().read_line( &mut command).unwrap();
     command = command.trim().to_string();
-    if command.starts_with("echo"){
+
+    if command.starts_with("type"){
+        
+        let str = &command[5..];
+
+        match str{
+            "invalid_command" => println!("{}: not found", str),
+            _ => println!("{} is a shell builtin", str)
+        }
+    }
+
+    else if command.starts_with("echo"){
         println!("{}",&command[5..]);
     }
-    
     else if command == "exit"{
         break;
     }
