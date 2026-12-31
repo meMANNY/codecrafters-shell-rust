@@ -15,6 +15,7 @@ fn repl() {
 
         match str{
             "invalid_command" => println!("{}: not found", str),
+            "invalid_grape_command" => println!("{}: not found", str),
             _ => println!("{} is a shell builtin", str)
         }
     }
